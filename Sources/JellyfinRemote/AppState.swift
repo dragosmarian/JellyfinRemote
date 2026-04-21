@@ -13,6 +13,7 @@ final class AppState: ObservableObject {
     private let client: JellyfinClient
     private let defaults: UserDefaults
     private var refreshTask: Task<Void, Never>?
+    private var lastSessionsRefreshAt: Date?
     private var artworkItemId: String?
     private var artworkImageType: JellyfinImageType?
 
@@ -72,6 +73,7 @@ final class AppState: ObservableObject {
         sessions = []
         statusArtworkData = nil
         canGoToNextEpisode = false
+        lastSessionsRefreshAt = nil
         artworkItemId = nil
         artworkImageType = nil
         connectionSummary = "Disconnected"
@@ -102,6 +104,20 @@ final class AppState: ObservableObject {
         }
     }
 
+    func play() async {
+        await sendCommand(.unpause)
+    }
+
+    func pause() async {
+        await sendCommand(.pause)
+    }
+
+    func togglePlayPause() async {
+        let isPaused = selectedSession()?.playState?.isPaused ?? false
+        let command: PlaybackCommand = isPaused ? .unpause : .pause
+        await sendCommand(command)
+    }
+
     func refreshSessionsOnce() async {
         do {
             guard let credentials = try loadCredentials() else {
@@ -111,6 +127,7 @@ final class AppState: ObservableObject {
 
             let fetched = try await client.fetchSessions(serverURL: credentials.serverURL, accessToken: credentials.accessToken)
             sessions = fetched
+            lastSessionsRefreshAt = Date()
             connectionSummary = "Connected: \(fetched.count) active session(s)"
 
             if let selected = selectedSessionId, !fetched.contains(where: { $0.id == selected }) {
@@ -151,6 +168,21 @@ final class AppState: ObservableObject {
         }
 
         return sessions.first(where: { $0.id == id })
+    }
+
+    func estimatedPositionTicks(for session: JellyfinSession) -> Int64? {
+        guard let baseTicks = session.playState?.positionTicks else {
+            return nil
+        }
+
+        let isPaused = session.playState?.isPaused ?? true
+        guard !isPaused, let refreshedAt = lastSessionsRefreshAt else {
+            return max(0, baseTicks)
+        }
+
+        let elapsedSeconds = max(0, Date().timeIntervalSince(refreshedAt))
+        let elapsedTicks = Int64(elapsedSeconds * 10_000_000)
+        return max(0, baseTicks + elapsedTicks)
     }
 
     private func startPolling() {

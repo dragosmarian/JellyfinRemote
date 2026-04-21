@@ -58,6 +58,7 @@ struct JellyfinNowPlayingItem: Decodable {
     let id: String?
     let name: String?
     let type: String?
+    let runTimeTicks: Int64?
     let seriesId: String?
     let parentPrimaryItemId: String?
     let parentThumbItemId: String?
@@ -66,6 +67,7 @@ struct JellyfinNowPlayingItem: Decodable {
         case id = "Id"
         case name = "Name"
         case type = "Type"
+        case runTimeTicks = "RunTimeTicks"
         case seriesId = "SeriesId"
         case parentPrimaryItemId = "ParentPrimaryItemId"
         case parentThumbItemId = "ParentThumbItemId"
@@ -74,9 +76,11 @@ struct JellyfinNowPlayingItem: Decodable {
 
 struct JellyfinPlayState: Decodable {
     let isPaused: Bool?
+    let positionTicks: Int64?
 
     enum CodingKeys: String, CodingKey {
         case isPaused = "IsPaused"
+        case positionTicks = "PositionTicks"
     }
 }
 

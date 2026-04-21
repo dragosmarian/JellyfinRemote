@@ -191,7 +191,6 @@ final class JellyfinClient {
 enum PlaybackCommand: String {
     case pause = "Pause"
     case unpause = "Unpause"
-    case stop = "Stop"
     case nextTrack = "NextTrack"
 }
 

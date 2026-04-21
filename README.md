@@ -9,14 +9,14 @@ This project was developed with AI assistance (GitHub Copilot).
 - Runs as a menu bar app (no dock icon).
 - Authenticates against your Jellyfin server.
 - Lists active Jellyfin sessions.
-- Lets you select a target session (auto-picks Android/TV-like sessions when possible).
+- Lets you select a playback session (auto-picks Android/TV-like sessions when possible).
 - Sends playback commands:
-  - Play (Unpause)
-  - Pause
-  - Stop
+  - Play/Pause (single toggle action)
 - Shows `Next Episode` only when a next episode exists for the current series.
 - Supports double-click on menu bar icon to toggle play/pause.
+- Supports macOS keyboard media Play/Pause key integration.
 - Shows now-playing artwork preview in the dropdown menu.
+- Shows a live-updating progress bar and remaining time while the menu is open.
 - Polls sessions every 5 seconds.
 - Stores access token in UserDefaults (plain local storage).
 
@@ -41,10 +41,11 @@ The app appears in the menu bar with a Jellyfin icon.
 4. Enter username and password.
 5. Click `Login`.
 6. Open `Choose Session` and pick your Android TV session.
-7. Use `Play`, `Pause`, `Stop` from the menu.
+7. Use the single `Play/Pause` button from the menu.
 8. Use `Next Episode` when it appears (episodes only, hidden for movies/final episodes).
-9. Optional: double-click the menu bar icon to toggle play/pause quickly.
-10. When something is playing, the dropdown menu shows a preview image for the current title.
+9. Optional: press the keyboard media Play/Pause key on macOS.
+10. Optional: double-click the menu bar icon to toggle play/pause quickly.
+11. When something is playing, the dropdown menu shows a preview image for the current title and a live remaining-time bar.
 
 ## Notes
 
@@ -60,9 +61,6 @@ The app appears in the menu bar with a Jellyfin icon.
 
 ## Next enhancements
 
-- Seek forward/backward commands.
-- Next/Previous commands.
 - Better login/settings UI window.
-- Keyboard shortcuts.
 - App Intents for Shortcuts integration.
 - Launch at login.
